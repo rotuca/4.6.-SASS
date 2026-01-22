@@ -1,0 +1,20 @@
+/* Clases de fuentes generadas con SASS */
+
+@use 'sass:list';
+
+// Definir tamaños de fuente
+$font-sizes: (10px, 12px, 14px, 16px, 18px, 20px, 22px, 24px, 26px, 28px, 30px);
+
+// Generar variables CSS para tamaños de fuente
+:root {
+  @for $i from 1 through list.length($font-sizes) {
+    --mlt-sys-font-size-#{$i}: #{list.nth($font-sizes, $i)};
+  }
+}
+
+// Generar clases CSS para tamaños de fuente
+@for $i from 1 through list.length($font-sizes) {
+  .g--font-size-#{$i} {
+    font-size: var(--mlt-sys-font-size-#{$i}) !important;
+  }
+}

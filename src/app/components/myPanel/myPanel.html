@@ -1,0 +1,32 @@
+<article 
+  [class]="'panel ' + (config().backgroundColor || 'g--background-color-blanco-9') + ' ' + (config().padding || 'g--padding-6')">
+  
+  @if (config().showBorder) {
+    <div class="g--border-color-principal-5 border-highlight"></div>
+  }
+  
+  <div class="panel-content">
+    <h2 
+      [class]="'panel-title ' + (config().titleColor || 'g--color-principal-5') + ' ' + (config().titleFontSize || 'g--font-size-7') + ' g--font-family-sans-serif g--margin-bottom-2'">
+      {{ config().title }}
+    </h2>
+    
+    @if (config().subtitle) {
+      <h3 
+        [class]="'panel-subtitle ' + (config().subtitleColor || 'g--color-principal-3') + ' ' + (config().subtitleFontSize || 'g--font-size-5') + ' g--font-family-sans-serif g--margin-bottom-3'">
+        {{ config().subtitle }}
+      </h3>
+    }
+    
+    @if (config().imageUrl) {
+      <div class="panel-image g--margin-bottom-4">
+        <img [src]="config().imageUrl" [alt]="config().title" />
+      </div>
+    }
+    
+    <div 
+      [class]="'panel-body ' + (config().bodyColor || 'g--color-gris-4') + ' ' + (config().bodyFontSize || 'g--font-size-4') + ' g--font-family-sans-serif'">
+      {{ config().body }}
+    </div>
+  </div>
+</article>

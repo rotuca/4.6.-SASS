@@ -1,0 +1,23 @@
+/* Clases de familias de fuentes generadas con SASS */
+
+// Definir familias de fuentes
+$font-families: (
+  'sans-serif': '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
+  'serif': 'Palatino, "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", Times, serif',
+  'monospace': 'SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace',
+  'default': '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif'
+);
+
+// Generar variables CSS para familias de fuentes
+:root {
+  @each $nombre, $familia in $font-families {
+    --mlt-sys-font-family-#{$nombre}: #{$familia};
+  }
+}
+
+// Generar clases CSS para familias de fuentes
+@each $nombre, $familia in $font-families {
+  .g--font-family-#{$nombre} {
+    font-family: var(--mlt-sys-font-family-#{$nombre});
+  }
+}

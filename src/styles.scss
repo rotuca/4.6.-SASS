@@ -1,1 +1,36 @@
 /* You can add global styles to this file, and also import other style files */
+
+@use 'sass:list';
+
+$colores:(
+  'principal': (#011019, #052F4D, #0B4D83, #1363B4, #1979E6, #4B8EEC, #80ADF4, #B2CAFA, #E6EDFE),
+  'alternativo': (#190801, #4D1D05, #83370B, #B45613, #E67519, #EC9C4B, #F4BE80, #FADCB2, #FEF5E6),
+  'rojo': (#190501, #4D0D05, #83150B, #B41813, #E61919, #EC534B, #F48A80, #FABCB2, #FEEAE6),
+  'gris': (#1D2830, #323E49, #485461, #5C6775, #717D8E, #8A93A3, #A1A9BA, #B6BDCD, #CFD4E2),
+  'blanco': (#EBEBEB, #EDEDED, #F0F0F0, #F2F2F2, #F5F5F5, #F7F7F7, #FAFAFA, #FCFCFC, #FFFFFF),
+  'amarillo': (#6D5303, #9A7809, #C69C10, #E9BC1C, #ECC94B, #F2D978, #F7E7A6, #FCF4CF, #FFFFFF)
+);
+
+// Generar variables CSS
+:root {
+  @each $nombre, $tonos in $colores {
+    @for $i from 1 through list.length($tonos) {
+      --mlt-sys-#{$nombre}-#{$i}: #{list.nth($tonos, $i)};
+    }
+  }
+}
+
+// Generar clases CSS para color, background-color y border-color
+@each $nombre, $tonos in $colores {
+  @for $i from 1 through list.length($tonos) {
+    .g--color-#{$nombre}-#{$i} {
+      color: var(--mlt-sys-color-#{$nombre}-#{$i}) !important;
+    }
+    .g--background-color-#{$nombre}-#{$i} {
+      background-color: var(--mlt-sys-color-#{$nombre}-#{$i}) !important;
+    }
+    .g--border-color-#{$nombre}-#{$i} {
+      border-color: var(--mlt-sys-color-#{$nombre}-#{$i}) !important;
+    }
+  }
+}
